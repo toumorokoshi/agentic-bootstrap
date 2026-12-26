@@ -1,0 +1,17 @@
+{
+  "skill_name": "yft-code-megafix",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run code megafix on this directory so that every function has a clear, accurate docstring.",
+      "expected_output": "Every function in the Python file has a non-empty docstring and all Python files remain syntactically valid.",
+      "files": [
+        "evals/files/missing-docstring"
+      ],
+      "expectations": [
+        "Every Python function in the target directory has a non-empty docstring",
+        "All Python files in the target directory are syntactically valid"
+      ]
+    }
+  ]
+}
