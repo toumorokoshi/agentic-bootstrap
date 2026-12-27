@@ -9,8 +9,10 @@ Evaluation suite for the `yft-code-megafix` skill, structured according to the
 
 - `evals.json` — Eval definitions (`skill_name`, `evals[].id`, `prompt`, `expected_output`, `files`, `expectations`).
 - `files/` — Input code fixtures copied into a fresh temporary directory outside the repo for each eval run.
-  - `files/missing-docstring/math_utils.py` — Single Python file with a function missing a docstring.
-- `graders.py` — Pure programmatic graders (AST-based docstring and syntax checks) plus thin IO wrappers.
+  - `files/missing-docstring/math_utils.py` — Single Python file with a function (`calculate_discount`) missing a docstring.
+  - `files/missing-docstring/README.md` — Stale API documentation referencing outdated parameter names (`amount`, `rate`).
+  - `files/missing-docstring/AGENTS.md` — Stale agent guidelines referencing outdated parameter names (`amount`, `rate`).
+- `graders.py` — Pure programmatic graders (AST-based docstring, syntax, and `README.md`/`AGENTS.md` code-sync checks) plus thin IO wrappers.
 - `run_evals.py` — Copies eval inputs to a temp directory outside the repo, runs an LLM/agent command against it, and grades the outputs.
 - `test_evals.py` — Unit tests for the grading logic and a single end-to-end IO integration test.
 - `scorecard.md` — Summary scorecard of the latest eval run.
